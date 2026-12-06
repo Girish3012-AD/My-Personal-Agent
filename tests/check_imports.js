@@ -10,39 +10,39 @@ import {
   PlanningManager,
   ExecutionCoordinator,
   ValidationManager
-} from "./kernel/index.js";
+} from "../kernel/index.js";
 
 import {
   TaskRouter,
   ExecutionPlanner,
   ResultAggregator,
   CircuitBreaker
-} from "./engines/runtime/index.js";
+} from "../engines/runtime/index.js";
 
 import {
   ProfileManager,
   SessionTracker,
   ProjectVault,
   RetrievalEngine
-} from "./services/memory/index.js";
+} from "../services/memory/index.js";
 
 import {
   ConceptGraph,
   PatternLibrary,
   MentalModelVault,
   ReferenceAPI
-} from "./services/knowledge/index.js";
+} from "../services/knowledge/index.js";
 
 import {
   TemplateEngine,
   StateTracker
-} from "./services/workflow/index.js";
+} from "../services/workflow/index.js";
 
 // LearnOS modules
-import { CurriculumGenerator } from "./applications/learn_os/engines/CurriculumGenerator.js";
-import { ConceptTeacher } from "./applications/learn_os/engines/ConceptTeacher.js";
-import { PracticeSynthesizer } from "./applications/learn_os/engines/PracticeSynthesizer.js";
-import { MasteryAssessor } from "./applications/learn_os/engines/MasteryAssessor.js";
+import { CurriculumGenerator } from "../applications/learn_os/engines/CurriculumGenerator.js";
+import { ConceptTeacher } from "../applications/learn_os/engines/ConceptTeacher.js";
+import { PracticeSynthesizer } from "../applications/learn_os/engines/PracticeSynthesizer.js";
+import { MasteryAssessor } from "../applications/learn_os/engines/MasteryAssessor.js";
 
 async function verify() {
   console.log("=== STARTING AI-OS IMPORT & INSTANTIATION VERIFICATION ===");

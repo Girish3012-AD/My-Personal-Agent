@@ -7,7 +7,7 @@ async function verify() {
 
   // 1. Validate domains/dsa_mastery.json
   try {
-    const jsonPath = path.resolve("./domains/dsa_mastery.json");
+    const jsonPath = path.resolve(import.meta.dirname, "../domains/dsa_mastery.json");
     if (!fs.existsSync(jsonPath)) {
       throw new Error(`File not found: ${jsonPath}`);
     }
@@ -47,7 +47,7 @@ async function verify() {
 
   // 2. Validate services/memory_service/MemoryService.ts Method Signatures
   try {
-    const tsPath = path.resolve("./services/memory_service/MemoryService.ts");
+    const tsPath = path.resolve(import.meta.dirname, "../services/memory_service/MemoryService.ts");
     if (!fs.existsSync(tsPath)) {
       throw new Error(`File not found: ${tsPath}`);
     }
@@ -78,7 +78,7 @@ async function verify() {
 
   // 3. Validate specifications/research_os_arch.md
   try {
-    const archPath = path.resolve("./specifications/research_os_arch.md");
+    const archPath = path.resolve(import.meta.dirname, "../specifications/research_os_arch.md");
     if (!fs.existsSync(archPath)) {
       throw new Error(`File not found: ${archPath}`);
     }

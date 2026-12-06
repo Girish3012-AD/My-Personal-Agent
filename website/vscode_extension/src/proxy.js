@@ -1,66 +1,52 @@
-import { WebSocketServer } from "ws";
+import { WebSocket, WebSocketServer } from "ws";
+import { EventEmitter } from "events";
 import { TaskRouter } from "../../../engines/runtime/index.js";
 
 /**
- * vscode_extension/src/proxy.js
- * Node-executable ESM version of the VS Code bridge proxy.
+ * website/vscode_extension/src/proxy.js
+ * Unified ESM BridgeProxy matching proxy.ts with TaskRouter integration.
  */
-
-const router = new TaskRouter();
-
-router.registerEngine("CodeSynthesizer", {
-  executeTask: async (task) => {
-    return {
-      status: "success",
-      data: { review: "Code analysis completed. Structure conforms to standard patterns." }
-    };
+export class BridgeProxy extends EventEmitter {
+  constructor() {
+    super();
+    this.wss = null;
+    this.client = null;
+    this.router = new TaskRouter();
   }
-});
 
-const wss = new WebSocketServer({ port: 8080 });
+  start(portOrServer = 8080) {
+    this.wss =
+      typeof portOrServer === "number"
+        ? new WebSocketServer({ port: portOrServer })
+        : new WebSocketServer({ server: portOrServer });
 
-console.log("[AI-OS Proxy] WebSocket server listening on port 8080");
+    this.wss.on("connection", (ws) => {
+      this.client = ws;
+      ws.on("message", (message) => {
+        try {
+          const parsed = JSON.parse(message.toString());
+          this.emit("message_received", parsed);
+        } catch {
+          console.error("Invalid message format");
+        }
+      });
+    });
+  }
 
-wss.on("connection", (ws) => {
-  console.log("[AI-OS Proxy] VS Code extension client connected.");
-
-  ws.on("message", async (message) => {
-    try {
-      const request = JSON.parse(message);
-      console.log(`[AI-OS Proxy] Received request: ${request.command}`);
-
-      if (request.command === "AIOS_EXECUTE_TASK") {
-        const task = request.payload;
-
-        ws.send(JSON.stringify({
-          type: "thought",
-          content: `[Orchestrator] Routing task "${task.id}" of type "${task.type}" to ${task.engine}...`
-        }));
-
-        const result = await router.routeTask(task);
-
-        ws.send(JSON.stringify({
-          type: "result",
-          content: result
-        }));
-      } else {
-        ws.send(JSON.stringify({
-          type: "error",
-          content: `Unknown command: ${request.command}`
-        }));
-      }
-    } catch (e) {
-      console.error("[AI-OS Proxy] Message processing failure:", e);
-      ws.send(JSON.stringify({
-        type: "error",
-        content: e.message
-      }));
+  streamToUI(payload) {
+    if (this.client && this.client.readyState === WebSocket.OPEN) {
+      this.client.send(
+        JSON.stringify({
+          type: "AIOS_STREAM_OUTPUT",
+          payload
+        })
+      );
     }
-  });
+  }
 
-  ws.on("close", () => {
-    console.log("[AI-OS Proxy] Client connection closed.");
-  });
-});
-
-export { wss, router };
+  stop() {
+    if (this.wss) {
+      this.wss.close();
+    }
+  }
+}

@@ -1,8 +1,8 @@
 import assert from 'assert';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
-import { ResearchDashboard } from './applications/research_os/ui/ResearchDashboard.tsx';
-import { ComparativeView } from './applications/research_os/ui/ComparativeView.tsx';
+import { ResearchDashboard } from '../applications/research_os/ui/ResearchDashboard.tsx';
+import { ComparativeView } from '../applications/research_os/ui/ComparativeView.tsx';
 
 async function runTests() {
   // Mock test 1: Trigger AIOS:ResearchPaper -> assert UI receives structured metadata

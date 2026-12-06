@@ -1,7 +1,7 @@
 import assert from 'assert';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
-import { LeanCanvasView } from './applications/startup_os/ui/LeanCanvasView.tsx';
+import { LeanCanvasView } from '../applications/startup_os/ui/LeanCanvasView.tsx';
 
 async function runTests() {
   const mockPlaybook = {

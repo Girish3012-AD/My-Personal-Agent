@@ -1,8 +1,8 @@
 import * as fs from "fs";
 import * as path from "path";
-import { activate } from "./extension.js";
-import { ContextManager } from "./kernel/ContextManager.js";
-import { TaskRouter } from "./engines/runtime/TaskRouter.js";
+import { activate } from "../extension.js";
+import { ContextManager } from "../kernel/ContextManager.js";
+import { TaskRouter } from "../engines/runtime/TaskRouter.js";
 
 async function verify() {
   console.log("=== RUNNING WORKSPACE OBSERVATION & FLOW VALIDATION ===");

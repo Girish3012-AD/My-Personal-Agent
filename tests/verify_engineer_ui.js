@@ -1,8 +1,8 @@
 import assert from 'assert';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
-import { ArchitectureViewer } from './applications/engineer_os/ui/ArchitectureViewer.tsx';
-import { CodeReviewPanel } from './applications/engineer_os/ui/CodeReviewPanel.tsx';
+import { ArchitectureViewer } from '../applications/engineer_os/ui/ArchitectureViewer.tsx';
+import { CodeReviewPanel } from '../applications/engineer_os/ui/CodeReviewPanel.tsx';
 
 async function runTests() {
   // Mock test 1: Trigger AIOS:AnalyzeCode -> assert UI receives structured security vulnerabilities payload.

@@ -2,18 +2,120 @@
   "domain": "DSA Mastery",
   "nodes": [
     {
+      "id": "Arrays",
+      "type": "Concept",
+      "description": "Contiguous memory structure for index-based random access.",
+      "definition": "A collection of elements stored at contiguous memory locations enabling O(1) indexed access.",
+      "complexity": {
+        "access": "O(1)",
+        "search": "O(N)",
+        "insert": "O(N)"
+      },
+      "prerequisites": ["Memory Allocation"],
+      "patterns": ["Two Pointers", "Sliding Window", "Prefix Sum"],
+      "cross_links": []
+    },
+    {
+      "id": "Linked Lists",
+      "type": "Concept",
+      "description": "Linear collection of data elements connected via pointers.",
+      "definition": "A sequence of nodes where each node holds data and a reference to the next node in the chain.",
+      "complexity": {
+        "access": "O(N)",
+        "search": "O(N)",
+        "insert": "O(1)"
+      },
+      "prerequisites": ["Arrays", "Pointers"],
+      "patterns": ["Fast & Slow Pointers", "In-place Reversal"],
+      "cross_links": []
+    },
+    {
+      "id": "Hash Maps",
+      "type": "Concept",
+      "description": "Key-value associative lookup table backed by a hash function.",
+      "definition": "A data structure that maps keys to values using a hash function to compute bucket indices.",
+      "complexity": {
+        "access": "O(1)",
+        "search": "O(1)",
+        "insert": "O(1)"
+      },
+      "prerequisites": ["Arrays"],
+      "patterns": ["Frequency Counting", "Complement Lookup", "Caching"],
+      "cross_links": []
+    },
+    {
+      "id": "Stacks",
+      "type": "Concept",
+      "description": "LIFO (Last-In, First-Out) abstract data type.",
+      "definition": "A linear data structure following Last-In-First-Out order for push and pop operations.",
+      "complexity": {
+        "access": "O(N)",
+        "search": "O(N)",
+        "insert": "O(1)"
+      },
+      "prerequisites": ["Arrays", "Linked Lists"],
+      "patterns": ["Monotonic Stack", "Balanced Parentheses", "Backtracking"],
+      "cross_links": []
+    },
+    {
+      "id": "Queues",
+      "type": "Concept",
+      "description": "FIFO (First-In, First-Out) linear collection.",
+      "definition": "A linear structure where elements are enqueued at the rear and dequeued from the front.",
+      "complexity": {
+        "access": "O(N)",
+        "search": "O(N)",
+        "insert": "O(1)"
+      },
+      "prerequisites": ["Arrays", "Linked Lists"],
+      "patterns": ["Breadth-First Search", "Sliding Window Maximum", "Task Scheduling"],
+      "cross_links": []
+    },
+    {
+      "id": "Trees",
+      "type": "Concept",
+      "description": "Hierarchical acyclic graph structure rooted at a parent node.",
+      "definition": "A hierarchical data structure consisting of a root node and subtrees of children with a parent node.",
+      "complexity": {
+        "access": "O(log N)",
+        "search": "O(log N)",
+        "insert": "O(log N)"
+      },
+      "prerequisites": ["Linked Lists", "Stacks", "Queues"],
+      "patterns": ["Tree DFS", "Tree BFS", "Binary Search Tree"],
+      "cross_links": []
+    },
+    {
       "id": "Graphs",
       "type": "Concept",
       "description": "Non-linear data structure consisting of nodes and edges.",
+      "definition": "A set of vertices (nodes) connected by directed or undirected edges representing arbitrary relationships.",
+      "complexity": {
+        "access": "O(V + E)",
+        "search": "O(V + E)",
+        "insert": "O(1)"
+      },
+      "prerequisites": ["Trees", "Queues", "Stacks"],
+      "patterns": ["Topological Sort", "Shortest Path (Dijkstra)", "Union-Find"],
       "cross_links": [
-        {"target_domain": "system_design_mastery.json", "target_node": "Network_Topology"}
+        {
+          "target_domain": "system_design_mastery.json",
+          "target_node": "Network_Topology"
+        }
       ]
     },
     {
       "id": "Sliding Window",
       "type": "Pattern",
       "description": "Technique for finding subarrays or sublists.",
+      "definition": "An algorithmic window that expands and contracts over contiguous data to turn O(N^2) loops into O(N).",
+      "complexity": {
+        "access": "O(1)",
+        "search": "O(N)",
+        "insert": "O(1)"
+      },
       "prerequisites": ["Arrays", "Two Pointers"],
+      "patterns": ["Fixed Window", "Dynamic Window"],
       "cross_links": []
     }
   ]

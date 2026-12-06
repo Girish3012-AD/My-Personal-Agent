@@ -7,7 +7,7 @@ async function verify() {
 
   // 1. Verify research_knowledge_schema.json
   try {
-    const schemaPath = path.resolve("./domains/research_knowledge_schema.json");
+    const schemaPath = path.resolve(import.meta.dirname, "../domains/research_knowledge_schema.json");
     if (!fs.existsSync(schemaPath)) {
       throw new Error(`File not found: ${schemaPath}`);
     }
@@ -29,7 +29,7 @@ async function verify() {
 
   // 2. Validate implements_concept mapping reference against dsa_mastery.json
   try {
-    const dsaPath = path.resolve("./domains/dsa_mastery.json");
+    const dsaPath = path.resolve(import.meta.dirname, "../domains/dsa_mastery.json");
     if (!fs.existsSync(dsaPath)) {
       throw new Error(`File not found: ${dsaPath}`);
     }
@@ -56,7 +56,7 @@ async function verify() {
 
   // 3. Verify ReasoningManager.ts Class and Interfaces
   try {
-    const rmPath = path.resolve("./kernel/ReasoningManager.ts");
+    const rmPath = path.resolve(import.meta.dirname, "../kernel/ReasoningManager.ts");
     if (!fs.existsSync(rmPath)) {
       throw new Error(`File not found: ${rmPath}`);
     }

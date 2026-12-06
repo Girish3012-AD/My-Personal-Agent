@@ -4,7 +4,7 @@ import * as esbuild from 'esbuild';
 import path from 'path';
 
 async function runTests() {
-  const packageJsonPath = './website/vscode_extension/package.json';
+  const packageJsonPath = path.resolve(import.meta.dirname, '../website/vscode_extension/package.json');
   
   // Mock test 2: Parse package.json -> assert valid VS Code activation events
   console.log("Mock test 2: Parse package.json");
@@ -17,7 +17,7 @@ async function runTests() {
 
   // Mock test 1: Execute a mock esbuild compilation of the React webview components
   console.log("Mock test 1: Esbuild compilation of App.tsx");
-  const entryPoint = './website/vscode_extension/src/webview/App.tsx';
+  const entryPoint = path.resolve(import.meta.dirname, '../website/vscode_extension/src/webview/App.tsx');
   
   try {
     const result = await esbuild.build({

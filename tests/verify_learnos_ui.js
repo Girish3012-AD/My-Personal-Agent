@@ -1,8 +1,8 @@
 import assert from 'assert';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
-import { MasteryDashboard } from './applications/learn_os/ui/MasteryDashboard.tsx';
-import { PathGeneratorView } from './applications/learn_os/ui/PathGeneratorView.tsx';
+import { MasteryDashboard } from '../applications/learn_os/ui/MasteryDashboard.tsx';
+import { PathGeneratorView } from '../applications/learn_os/ui/PathGeneratorView.tsx';
 
 async function runTests() {
   // Mock test 1: Render MasteryDashboard with mock JSON profile -> assert DOM elements reflect node completion status.

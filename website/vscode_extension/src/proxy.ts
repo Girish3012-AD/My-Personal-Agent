@@ -1,5 +1,6 @@
 import { WebSocket, WebSocketServer } from 'ws';
 import { EventEmitter } from 'events';
+import type { Server as HttpServer } from 'http';
 
 /**
  * Bridge Proxy
@@ -9,8 +10,10 @@ export class BridgeProxy extends EventEmitter {
   private wss: WebSocketServer | null = null;
   private client: WebSocket | null = null;
 
-  public start(port: number = 8080) {
-    this.wss = new WebSocketServer({ port });
+  public start(portOrServer: number | HttpServer = 8080) {
+    this.wss = typeof portOrServer === 'number'
+      ? new WebSocketServer({ port: portOrServer })
+      : new WebSocketServer({ server: portOrServer });
     this.wss.on('connection', (ws) => {
       this.client = ws;
       ws.on('message', (message) => {

@@ -78,8 +78,8 @@ class AIOSSidebarProvider implements vscode.WebviewViewProvider {
     
     // Pass messages from React App to Proxy
     webviewView.webview.onDidReceiveMessage(data => {
-      if (data.type === 'AIOS_EXECUTE_TASK') {
-         // Orchestrator processing logic would go here
+      if (data.type === 'AIOS_EXECUTE_TASK' && this.proxy) {
+        this.proxy.emit('message_received', data);
       }
     });
 

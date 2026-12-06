@@ -1,6 +1,6 @@
 import assert from "assert";
-import { SkillVerifierEngine } from "./applications/career_os/SkillVerifierEngine.ts";
-import { ExecutionCoordinator } from "./engines/runtime/ExecutionCoordinator.ts";
+import { SkillVerifierEngine } from "../applications/career_os/SkillVerifierEngine.ts";
+import { ExecutionCoordinator } from "../engines/runtime/ExecutionCoordinator.ts";
 
 async function runTests() {
   console.log("--- Starting AEOS & CareerOS Integration Tests ---");

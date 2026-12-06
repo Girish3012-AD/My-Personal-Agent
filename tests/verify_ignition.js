@@ -1,8 +1,8 @@
 import assert from 'assert';
 import { WebSocket } from 'ws';
-import { BridgeProxy } from './website/vscode_extension/src/proxy.ts';
-import { QualityReviewer } from './applications/engineer_os/QualityReviewer.ts';
-import { MemoryService } from './services/memory_service/MemoryService.ts';
+import { BridgeProxy } from '../website/vscode_extension/src/proxy.ts';
+import { QualityReviewer } from '../applications/engineer_os/QualityReviewer.ts';
+import { MemoryService } from '../services/memory_service/MemoryService.ts';
 
 // Mock domains and services for testing
 const domains = {
@@ -13,7 +13,7 @@ const domains = {
 
 async function runTests() {
   const proxy = new BridgeProxy();
-  const PORT = 8080;
+  const PORT = 8086;
   proxy.start(PORT);
 
   // Simulate RUNTIME-001 Orchestrator binding to proxy

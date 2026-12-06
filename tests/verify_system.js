@@ -1,6 +1,6 @@
 import assert from 'assert';
-import { BridgeProxy } from './website/vscode_extension/src/proxy.ts';
-import { MemoryService } from './services/memory_service/MemoryService.ts';
+import { BridgeProxy } from '../website/vscode_extension/src/proxy.ts';
+import { MemoryService } from '../services/memory_service/MemoryService.ts';
 
 // Simulated Kernel-001 ping
 async function pingKernel() {

@@ -1,6 +1,6 @@
 import assert from "assert";
-import { QualityReviewer } from "./applications/engineer_os/QualityReviewer.ts";
-import { ArchitecturePlanner } from "./applications/engineer_os/ArchitecturePlanner.ts";
+import { QualityReviewer } from "../applications/engineer_os/QualityReviewer.ts";
+import { ArchitecturePlanner } from "../applications/engineer_os/ArchitecturePlanner.ts";
 
 async function runTests() {
   const reviewer = new QualityReviewer();

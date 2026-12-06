@@ -1,6 +1,6 @@
 import assert from 'assert';
 import { WebSocket } from 'ws';
-import { BridgeProxy } from './website/vscode_extension/src/proxy.ts';
+import { BridgeProxy } from '../website/vscode_extension/src/proxy.ts';
 
 async function runTests() {
   const proxy = new BridgeProxy();

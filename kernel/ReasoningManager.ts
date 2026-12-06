@@ -1,5 +1,5 @@
 /**
- * KERNEL-001: Intelligence Kernel - Reasoning Manager
+ * KERNEL-001: Intelligence Kernel - Reasoning Manager (Unified TypeScript)
  * Module ID: KERNEL-001
  * Version: 1.0.0
  */
@@ -23,6 +23,11 @@ export interface ReasoningPassResult {
   timestamp: string;
 }
 
+export interface ReasoningGoal {
+  description: string;
+  targetType?: string;
+}
+
 export class ReasoningManager {
   private config: Record<string, any>;
 
@@ -30,20 +35,45 @@ export class ReasoningManager {
     this.config = config;
   }
 
-  /**
-   * requestReasoningPass
-   * Evaluates delta scores between two benchmark runs and returns a logic summary report.
-   * @param comparisonFrame Input benchmark properties passed from ResearchOS ComparativeAnalyzer.
-   */
+  public async reason(goal: ReasoningGoal, context: Record<string, any> = {}): Promise<any> {
+    console.log(`[ReasoningManager] Reasoning about goal: ${goal.description}`);
+
+    let approach = "ChainOfThought";
+    if (goal.targetType === "engineering_workflow") {
+      approach = "TreeOfThoughts";
+    } else if (goal.targetType === "educational_learning") {
+      approach = "DirectExplanation";
+    } else if (goal.targetType === "research_query") {
+      approach = "ComparativeSynthesis";
+    }
+
+    return {
+      goal,
+      context,
+      selectedApproach: approach,
+      steps: [
+        {
+          id: "step_1",
+          description: "Synthesize requirements and retrieve dependencies.",
+          status: "pending"
+        },
+        {
+          id: "step_2",
+          description: "Execute actions and verify outputs.",
+          status: "pending"
+        }
+      ],
+      timestamp: new Date().toISOString()
+    };
+  }
+
   public async requestReasoningPass(comparisonFrame: BenchmarkComparisonFrame): Promise<ReasoningPassResult> {
     console.log(`[ReasoningManager] Requesting reasoning pass for: "${comparisonFrame.benchmarkName}"`);
 
     const delta = comparisonFrame.currentScore - comparisonFrame.previousScore;
     const absPercent = Math.abs(comparisonFrame.deltaPercent);
-
-    // Evaluate significance (e.g. delta >= 5% is significant)
     const isSignificant = absPercent >= 5.0 || comparisonFrame.thresholdReached;
-    
+
     let explanation = "";
     let recommendedAction = "";
 
@@ -58,7 +88,7 @@ export class ReasoningManager {
     }
 
     return {
-      evaluationId: `rev_pass_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`,
+      evaluationId: `rev_pass_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
       isSignificant,
       explanation,
       recommendedAction,

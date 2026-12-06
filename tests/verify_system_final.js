@@ -1,8 +1,8 @@
 import assert from 'assert';
-import { BridgeProxy } from './website/vscode_extension/src/proxy.ts';
-import { MemoryService } from './services/memory_service/MemoryService.ts';
-import { KnowledgeService } from './services/knowledge_service/KnowledgeService.ts';
-import { QualityReviewer } from './applications/engineer_os/QualityReviewer.ts';
+import { BridgeProxy } from '../website/vscode_extension/src/proxy.ts';
+import { MemoryService } from '../services/memory_service/MemoryService.ts';
+import { KnowledgeService } from '../services/knowledge_service/KnowledgeService.ts';
+import { QualityReviewer } from '../applications/engineer_os/QualityReviewer.ts';
 
 async function runTests() {
   // 1. Kernel (Mock)

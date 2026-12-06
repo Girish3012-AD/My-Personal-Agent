@@ -1,6 +1,6 @@
 import assert from "assert";
-import { ComparativeAnalyzer } from "./applications/research_os/ComparativeAnalyzer.ts";
-import { MVPPlanner } from "./applications/startup_os/MVPPlanner.ts";
+import { ComparativeAnalyzer } from "../applications/research_os/ComparativeAnalyzer.ts";
+import { MVPPlanner } from "../applications/startup_os/MVPPlanner.ts";
 
 async function runTests() {
   const analyzer = new ComparativeAnalyzer();

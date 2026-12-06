@@ -1,9 +1,10 @@
 import * as fs from "fs";
 import * as path from "path";
+import { PersistenceAdapter } from "./PersistenceAdapter.ts";
 
 /**
  * services/memory_service/MemoryService.js
- * Node-executable ESM version of the Memory Service.
+ * Synchronized ESM version of SERVICE-001 MemoryService with PersistenceAdapter support.
  */
 
 export class ProjectVaultStore {
@@ -70,7 +71,7 @@ export class SessionTracker {
   addContext(domain, intent, value, priority) {
     const validatedPriority = this.validatePriority(priority);
     const item = {
-      id: `ctx_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`,
+      id: `ctx_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
       domain,
       intent,
       value,
@@ -91,6 +92,7 @@ export class MemoryService {
     this.vault = new ProjectVaultStore(vaultPath);
     this.tracker = new SessionTracker();
     this.profileFile = path.resolve(profilePath);
+    this.adapter = new PersistenceAdapter("./vault_data/persistent_state.json");
   }
 
   async WriteMemory(key, value, lifespan) {
@@ -101,18 +103,19 @@ export class MemoryService {
       expiresAt: Date.now() + lifespan
     };
     this.vault.set(key, entry);
+    this.adapter.saveState(key, entry);
   }
 
   async QueryContext(domain, intent) {
     console.log(`[MemoryService] Querying contexts for domain: "${domain}" and intent: "${intent}"`);
     return this.tracker.getContexts().filter(
-      item => item.domain === domain && item.intent === intent
+      (item) => item.domain === domain && item.intent === intent
     );
   }
 
   async UpdateProfile(domain, skill_delta) {
     console.log(`[MemoryService] Updating profile for domain: "${domain}" with delta: ${skill_delta}`);
-    
+
     let currentProfile = {};
     try {
       if (fs.existsSync(this.profileFile)) {
@@ -133,6 +136,7 @@ export class MemoryService {
         fs.mkdirSync(dirname, { recursive: true });
       }
       fs.writeFileSync(this.profileFile, JSON.stringify(currentProfile, null, 2), "utf-8");
+      this.adapter.saveState("profile_" + domain, { score: newScore });
       console.log(`[MemoryService] Profile successfully updated: "${domain}" is now ${newScore}`);
     } catch (e) {
       console.error("[MemoryService] Failed to write profile update:", e.message);
