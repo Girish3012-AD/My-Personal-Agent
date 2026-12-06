@@ -1,3 +1,44 @@
+# Hi, I'm Girish Mahajan 👋
+
+Computer Science & Engineering (Data Science) student focused on **autonomous AI systems, developer tooling, and data-driven software engineering**. I enjoy building modular, local-first software architectures from scratch using **TypeScript, Node.js, Python, Java, and SQL**.
+
+---
+
+### 🚀 Featured Project: [AI-OS (`My-Personal-Agent`)](https://github.com)
+> **A locally-run "Operating System" for autonomous AI agents—requiring zero external API keys.**
+
+I architected and built a multi-layer agent ecosystem combining a custom execution kernel, a VS Code extension, and a real-time web dashboard:
+* **Core Runtime & Kernel (`Node.js` / `TypeScript`):** Designed an intent-parsing and task-routing engine featuring a circuit breaker, execution planner, and persistent in-process memory/knowledge services.
+* **VS Code Extension & WebSocket Bridge (`ws`):** Built a bidirectional WebSocket gateway (`BridgeProxy`) that forwards editor commands directly into the local agent runtime.
+* **Interactive Dashboard (`Vite`):** Developed a browser UI to visualize active agents, local knowledge graphs, and modular workflows (`LearnOS`, `EngineerOS`, `ResearchOS`, `CareerOS`).
+* **Automated Verification Suite:** Built isolated subsystem health-check scripts to validate kernel initialization, memory persistence, and code quality reviews end-to-end.
+
+---
+
+### 🏆 Highlights & Experience
+* **Smart India Hackathon (SIH 2026):** Qualified for Round 2 with **Team CogniSights**.
+* **Data & AI Engineering:** Hands-on experience building data analysis pipelines, predictive models, and graph-based systems.
+* **Open Source & Tooling:** Actively contributing to **TypeScript, AI agent frameworks, and VS Code extension** ecosystems, leveraging modern AI-assisted review workflows.
+
+---
+
+### 🛠️ Tech Stack & Tools
+* **Languages:** TypeScript, JavaScript (ES Modules), Python, Java, SQL
+* **AI & Data Science:** Autonomous Agent Architectures, Local Knowledge Graphs, Graph Neural Networks (GNNs), Machine Learning, Data Analytics
+* **Backend & Developer Tools:** Node.js, WebSockets (`ws`), REST APIs, VS Code Extension API, Git/GitHub
+* **Frontend & Platforms:** Vite, HTML5/CSS3, Devpost
+
+---
+
+### 🤝 Open to Opportunities
+* **Open Source Maintainers:** Looking to collaborate on developer tools, local-first AI runtimes, and VS Code extensions.
+* **Recruiters & Startup Teams:** Seeking **Software Engineering, GenAI Engineering, or Data Science/Analytics** roles where I can ship reliable, high-impact products.
+
+📫 **Connect with me:** [GitHub](https://github.com) • [Devpost](https://devpost.com) *(replace with your Devpost & LinkedIn URLs)*
+
+
+
+
 # AI-OS — Artificial Intelligence Operating System
 
 [![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/Girish3012-AD/My-Personal-Agent/releases/tag/v1.0.0)
